@@ -1,0 +1,18 @@
+source_code,display_name,is_aggregate,is_generation,included_in_silver,renewable_flag,nuclear_flag,fossil_flag,clean_flag,metric_version,note
+Coal,Coal,false,true,true,false,false,true,false,V1,individual
+Gas,Gas,false,true,true,false,false,true,false,V1,individual
+Other fossil,Other fossil,false,true,true,false,false,true,false,V1,individual
+Hydro,Hydro,false,true,true,true,false,false,true,V1,individual
+Wind,Wind,false,true,true,true,false,false,true,V1,individual
+Solar,Solar,false,true,true,true,false,false,true,V1,individual
+Bioenergy,Bioenergy,false,true,true,true,false,false,true,V1,individual
+Other renewables,Other renewables,false,true,true,true,false,false,true,V1,individual
+Nuclear,Nuclear,false,true,true,false,true,false,true,V1,individual
+Fossil,Fossil,true,true,false,false,false,true,false,V1,aggregate-check-only
+Renewables,Renewables,true,true,false,true,false,false,true,V1,aggregate-check-only
+Clean,Clean,true,true,false,false,false,false,true,V1,aggregate-check-only
+Wind and solar,Wind and solar,true,true,false,true,false,false,true,V1,aggregate-excluded
+"Hydro, bioenergy and other renewables","Hydro, bioenergy and other renewables",true,true,false,true,false,false,true,V1,aggregate-excluded
+Total generation,Total generation,true,true,false,false,false,false,false,V1,denominator-check-only
+Demand,Demand,true,false,false,false,false,false,false,V1,excluded-not-generation
+Net imports,Net imports,false,false,false,false,false,false,false,V1,excluded-not-generation
