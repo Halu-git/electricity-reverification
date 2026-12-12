@@ -1,0 +1,15 @@
+test_id,label,severity,status,actual,expected,tolerance,note
+V01,重複キー,FAIL,PASS,0,0,0,Area×Year×Electricity source
+V02,未登録電源コード,FAIL,PASS,0,0,0,
+V03,集計行混入,FAIL,PASS,0,0,0,master混入= silver混入=
+V04,二重計上（Silver合計 vs 総発電）,FAIL,PASS,0.002,0,0.01,最大絶対差 TWh
+V05,集計整合グループ,FAIL,PASS,0.05,0,0.01,total_vs_sum9=0.002000; fossil_clean_vs_total=0.000000; agg_Fossil=0.001000; agg_Renewables=0.002000; agg_Clean=0.002000; share_sum_dev_pt=0.050000; 構成比検査は総発電>=1TWhの4922地域年（<1TWhの1385地域年は丸め支配のため除外）
+V06,残差O（総-(化石+クリーン)）,FAIL,PASS,0.002,0,0.01,最大絶対値 TWh
+V07,ΔF恒等式 Δ化石=Δ総-Δクリーン,FAIL,PASS,0.0,0,0.01,最大絶対差 TWh
+V08,置換率定義域・判定対応,FAIL,PASS,0,0,0,Δ総<=0で率あり / 率100%とΔ化石符号の不一致
+V09,Demand取り違え（需要=総発電+純輸入、Silver除外）,FAIL,PASS,0.001,0,0.01,恒等式最大差TWh; Silver混入=
+V10,カバレッジ欠落（主要対象2015-2025）,FAIL,PASS,0,0,0,地域数2015=224 2024=209 2025=110; 
+V11,固定フィクスチャ看板数値回帰,FAIL,PASS,0,0,0,8件すべて許容内（率±0.05pt、量±0.6TWh）
+W01,判定反転,WARN,SKIP,,,,前回結果なし（初回）
+W02,類型変化,WARN,SKIP,,,,前回結果なし（初回）
+W03,行数変化,WARN,PASS,104169,104169,0,版更新の可能性。FAILにはしない
